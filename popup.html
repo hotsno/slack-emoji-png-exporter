@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slack Emoji PNG Exporter</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="header">
+        <div class="brand">
+          <img src="icons/icon32.png" alt="" class="brand-icon" width="24" height="24" />
+          <div class="brand-text">
+            <h1>Slack Emoji PNG Exporter</h1>
+            <p id="workspaceMeta" class="subtitle">Connecting to Slack...</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <select id="workspaceSelect" class="select-compact hidden" aria-label="Workspace"></select>
+          <button id="refreshBtn" class="icon-btn" title="Refresh emojis" aria-label="Refresh emojis">
+            ↻
+          </button>
+          <button
+            id="openTabBtn"
+            class="icon-btn"
+            title="Open in full browser tab (recommended for large exports)"
+            aria-label="Open in full browser tab"
+          >
+            ⤢
+          </button>
+        </div>
+      </header>
+
+      <section id="controlsBar" class="controls hidden">
+        <div class="search-row">
+          <div class="search-wrap">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search emojis by name..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <label class="size-picker" title="Output PNG dimensions">
+            <span>Size</span>
+            <select id="sizeSelect" aria-label="Output PNG size">
+              <option value="0" selected>Original</option>
+              <option value="128">128×128</option>
+              <option value="256">256×256</option>
+              <option value="512">512×512</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="filter-row">
+          <div class="segmented" role="group" aria-label="Filter by emoji type">
+            <button type="button" class="seg-btn active" data-filter="all">All</button>
+            <button type="button" class="seg-btn" data-filter="static">Static</button>
+            <button type="button" class="seg-btn" data-filter="animated">GIF → PNG</button>
+          </div>
+
+          <label class="checkbox-label">
+            <input id="hideAliasesCheckbox" type="checkbox" checked />
+            <span>Hide aliases</span>
+          </label>
+        </div>
+
+        <div class="selection-row">
+          <span id="countSummary" class="muted">0 emojis</span>
+          <div class="selection-actions">
+            <button id="selectVisibleBtn" type="button" class="text-btn">Select visible</button>
+            <button id="clearSelectionBtn" type="button" class="text-btn">Clear</button>
+          </div>
+        </div>
+      </section>
+
+      <main id="mainContent" class="main-content">
+        <div id="loadingState" class="state-card">
+          <div class="spinner" aria-hidden="true"></div>
+          <p id="loadingText">Looking for an open Slack tab...</p>
+        </div>
+
+        <div id="emptyState" class="state-card hidden">
+          <h2 id="emptyTitle">No Slack tab detected</h2>
+          <p id="emptyMessage">
+            Open your Slack workspace in Chrome (e.g. <strong>app.slack.com</strong> or
+            <strong>your-team.slack.com/customize/emoji</strong>), then click Refresh.
+          </p>
+          <div class="state-actions">
+            <button id="openSlackBtn" type="button" class="btn btn-primary">Open Slack Web</button>
+            <button id="retryBtn" type="button" class="btn btn-secondary">Retry</button>
+          </div>
+          <p class="tip-note">
+            Tip: You can also right-click any emoji directly inside Slack and select
+            <strong>Export Slack Emoji as PNG</strong>.
+          </p>
+        </div>
+
+        <div id="emojiGrid" class="emoji-grid hidden" role="list"></div>
+        <div id="loadMoreWrap" class="load-more-wrap hidden">
+          <button id="loadMoreBtn" type="button" class="btn btn-secondary">Load more emojis</button>
+        </div>
+      </main>
+
+      <footer id="exportFooter" class="footer hidden">
+        <div id="progressArea" class="progress-area hidden">
+          <div class="progress-meta">
+            <span id="progressLabel">Exporting...</span>
+            <button id="cancelExportBtn" type="button" class="text-btn danger">Cancel</button>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="statusBanner" class="status-banner hidden" role="status"></div>
+
+        <div class="footer-actions">
+          <button id="exportBtn" type="button" class="btn btn-primary btn-block">
+            Export as PNG ZIP
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

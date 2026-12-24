@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Slack Emoji PNG Exporter",
+  "version": "1.0.0",
+  "description": "Export custom Slack workspace emojis as individual PNG files or a bulk ZIP archive.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "scripting",
+    "downloads",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://*.slack.com/*",
+    "https://*.slack-edge.com/*"
+  ],
+  "action": {
+    "default_title": "Slack Emoji PNG Exporter",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  }
+}
